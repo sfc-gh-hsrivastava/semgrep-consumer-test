@@ -1,0 +1,17 @@
+---
+    name: Run semgrep checks
+    on:
+      pull_request:
+        branches:
+          - main
+          - qa
+          - preprod
+          - prod
+      merge_group:
+    permissions:
+      contents: read
+    jobs:
+      run-semgrep-reusable-workflow:
+        uses: sfc-gh-hsrivastava/semgrep-workflow-reusable-test/.github/workflows/semgrep-v2.yml@main
+        secrets:
+          token: ${{ secrets.SEMGREP_APP_TOKEN }}
